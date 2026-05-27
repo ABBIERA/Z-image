@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Z-Image</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <main class="app">
+
+    <header class="header">
+      <h1>Z-Image</h1>
+      <p>Générateur d’images avec Pollination</p>
+    </header>
+
+    <section class="layout">
+
+      <aside class="panel">
+
+        <label for="apiKey">Clé API</label>
+        <input
+          type="password"
+          id="apiKey"
+          placeholder="mettre_votre_clé_Api"
+        />
+
+        <label for="prompt">Prompt</label>
+<textarea
+  id="prompt"
+  rows="7"
+  placeholder="Décris l’image que tu veux générer..."
+></textarea>
+
+<label for="negativePrompt">Prompt négatif</label>
+<textarea
+  id="negativePrompt"
+  rows="4"
+  placeholder="Ce que l'IA doit éviter..."
+>distorted face, stretched face, bad anatomy, extra fingers, deformed hands, blurry, unrealistic proportions, duplicate limbs, low quality</textarea>
+
+<label for="format">Format</label>
+        <select id="format">
+          <option value="1024x1024">Carré 1:1</option>
+          <option value="1280x720">Paysage 16:9</option>
+          <option value="576x1024">Portrait 9:16</option>
+        </select>
+
+        <label for="model">Modèle IA</label>
+        <select id="model">
+          <option value="flux">Flux</option>
+          <option value="flux-realism">Flux Realism</option>
+          <option value="flux-anime">Flux Anime</option>
+        </select>
+
+        <label for="imageCount">Nombre d'images</label>
+        <select id="imageCount">
+          <option value="1">1 image</option>
+          <option value="2">2 images</option>
+          <option value="4">4 images</option>
+        </select>
+                <button id="generateBtn">
+          Générer l’image
+        </button>
+
+      </aside>
+
+      <section class="workspace">
+
+        <div class="result-card">
+
+          <div class="result-header">
+            <h2>Résultat</h2>
+            <span id="imageInfo"></span>
+          </div>
+
+          <div id="loading" class="loading hidden">
+            Génération en cours...
+          </div>
+
+          <div
+          id="generatedGallery"
+          class="generated-gallery"
+          ></div>
+
+          <div class="actions">
+            <a
+              id="downloadBtn"
+              class="download-btn hidden"
+              download="z-image.png"
+            >
+              Télécharger
+            </a>
+          </div>
+
+        </div>
+
+        <div class="history-header">
+          <h2>Historique</h2>
+
+          <button
+            id="clearHistoryBtn"
+            class="secondary-btn"
+          >
+            Vider l’historique
+          </button>
+        </div>
+
+        <div
+          id="historyList"
+          class="gallery"
+        ></div>
+
+      </section>
+
+    </section>
+
+  </main>
+<div id="imageModal" class="modal hidden">
+  <span id="closeModal">&times;</span>
+  <img id="modalImage" class="modal-content">
+</div>
+  <script src="app.js"></script>
+
+</body>
+</html>
